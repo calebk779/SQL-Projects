@@ -1,0 +1,125 @@
+Project 1.  Pizza Store Database 
+Summary:
+In this project I made a store data base.   I put in the name, quantity sold and primary key value for each pizza.  I used the queries to find which pizza had sold best and worst, and which pizzas were most expensive and least expensive.  
+
+CREATE TABLE Pizza_Prices(id INTEGER PRIMARY KEY, name TEXT, Price INTEGER);
+
+INSERT INTO Pizza_prices VALUES (1, "Pepperoni", 22);
+INSERT INTO Pizza_prices VALUES (2, "Cheese", 15);
+INSERT INTO Pizza_prices VALUES (3, "Sausage", 22);
+INSERT INTO Pizza_prices VALUES (4, "Hawaiian", 17);
+INSERT INTO Pizza_prices VALUES (5, "5 Cheese", 10);
+INSERT INTO Pizza_prices VALUES (6, "Stuffed Crust", 14);
+INSERT INTO Pizza_prices VALUES (7, "Taco style", 4);
+INSERT INTO Pizza_prices VALUES (8, "Dessert", 7);
+INSERT INTO Pizza_prices VALUES (9, "Tuscan", 5);
+INSERT INTO Pizza_prices VALUES (10, "Veggie", 9);
+INSERT INTO Pizza_prices VALUES (11, "Meat Lovers", 14);
+INSERT INTO Pizza_prices VALUES (12, "Supereme", 11);
+INSERT INTO Pizza_prices VALUES (13, "Chicken Bacon", 6);
+INSERT INTO Pizza_prices VALUES (14, "Italian", 13);
+INSERT INTO Pizza_prices VALUES (15, "Cupperoni", 8);
+Select * FROM Pizza_prices ORDER BY Price;
+Select Name, Price from Pizza_Sales
+Where Sold_Today = (Select Max(Sold_Today) From Pizza_Sales);
+Select Name, Price, Sold_Today from Pizza_Sales 
+Where Sold_Today = (Select Max(Sold_Today) From Pizza_Sales)
+Order By Sold_Today Desc;
+Select Name, Sold_Today from Pizza_Sales 
+order by Sold_Today Desc;
+Select Name, Price From Pizza_Sales
+Order by Price Desc;
+
+
+
+
+
+
+Project 2.  Pokémon Data Dig.
+Summary:
+My questions were, which pokemon had the strongest and weakest HP, Attack and Defense.  I also asked which Pokémon from generation one has an attack greater than 150.  Then I wanted to make a list of which pokemon had High, Medium and Low attack power.  Using the Case, And/Or, and Min/Max Clause.  
+
+Select AVG(hp) from pokemon;
+Select Max(hp) from pokemon;
+Select Min(hp) from pokemon;
+Select Max(defense) from pokemon;
+Select Max(Attack) from pokemon;
+Select
+Name
+from 
+pokemon
+where
+generation=1
+group by
+Attack
+Having
+Attack >150;
+Select 
+Attack, Name,
+Case
+When Attack >100 Then 'High'
+When Attack <100 Then 'Low'
+Else 'Medium'
+End as "Attack Category" 
+From pokemon;
+Select * from pokemon
+Where Type_1='Ghost'And Attack > 100;
+
+
+
+
+Project 3: Famous People
+Summary:
+In this project I used a table to talk about bands, their hit song and their town they came from.   I had a good time with it.
+
+Create Table Bands(
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+band_name Text,
+Hometown Text,
+Studio_Albums INTEGER
+);
+Insert into Bands (band_name, Hometown, Studio_Albums) VALUES ("Shadows_Fall", "Springfield, Massachusetts", 7);
+Insert into Bands (band_name, Hometown, Studio_Albums) VALUES ("Gwar", "Richmond, Virginia", 15); 
+Insert into Bands (band_name, Hometown, Studio_Albums) VALUES ("Gojira", "Ondres, France", 7);
+Insert into Bands (band_name, Hometown, Studio_Albums) VALUES ("Van Halen", "Pasadena, California", 12);
+Insert into Bands (band_name, Hometown, Studio_Albums) VALUES ("Motorhead", "Burslem, Staffordshire", 24);
+Create Table Songs(
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+Hit_Title Text, 
+Year Integer);
+Insert into Songs (Hit_title, Year) VALUES ("The Light That Blinds", 2004);
+Insert into Songs (Hit_title, Year) VALUES ("Sick Of You", 1990);
+Insert into Songs (Hit_title, Year) VALUES ("Stranded", 2016);
+Insert into Songs (Hit_title, Year) VALUES ("Jump", 1983);
+Insert into Songs (Hit_title, Year) VALUES ("Ace Of Spades", 1980);
+SELECT * FROM Bands; 
+SELECT * FROM Songs;
+Select band_name from Bands;
+Select band_name from Bands where Studio_Albums>7
+
+
+
+Project 4; App Impersonator
+
+Log the data in a way that an app you know would.  I chose my fitness pal.  
+
+/* What does the app's SQL look like? */
+
+CREATE TABLE fitness_pal (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    workout_type TEXT,
+    minutes INTEGER);
+
+INSERT INTO fitness_pal (name, workout_type, minutes) VALUES ("Katrina", "running", 50);
+INSERT INTO fitness_pal (name, workout_type, minutes) VALUES ("Mel", "jumping", 15);
+INSERT INTO fitness_pal (name, workout_type, minutes) VALUES ("Don", "running", 30);
+INSERT INTO fitness_pal (name, workout_type, minutes) VALUES ("Deb", "swimming", 60);
+
+UPDATE fitness_pal set name = "Donny"
+WHERE id = 3;
+
+DELETE FROM fitness_pal 
+WHERE id = 4;
+SELECT * FROM fitness_pal;
+
